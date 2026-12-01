@@ -251,6 +251,13 @@ function notebookPage() {
   for (const id of topicIds) html += '<tr><td>' + escapeHtml(topicName(id)) + '</td><td>' + levels[state.topics[id]?.understanding || 'not-assessed'] + '</td><td>' + escapeHtml(state.topics[id]?.evidence || 'No evidence recorded') + '</td></tr>';
   html += '</tbody></table></div><h2>Study update for the chat</h2><p>Review this report before sharing. It includes the notes and answers you entered. Any answer-file references are text only; attach those files yourself.</p><label for="study-report">Study report (editable before copying)</label><textarea id="study-report" class="study-report">' + escapeHtml(Progress.report(lessons)) + '</textarea><div class="button-row"><button id="copy-report" class="primary">Copy study update</button><button id="download-report">Download study report</button></div><h2>Progress backups</h2><p>Backups contain private notes, answers, and feedback. Keep them outside the public repository and website folder.</p><div class="button-row"><button id="export-backup" class="primary">Export JSON backup</button><label class="button" for="import-file">Choose backup to import</label><input id="import-file" type="file" accept="application/json,.json" hidden></div><p id="import-status" role="status" class="small"></p><details><summary>Reset this browser’s learning record</summary><p>This clears the current browser record only. Export a backup first if you want to keep it.</p><button id="reset-progress" class="danger">Reset progress…</button></details>';
   setMain(html,'My notebook');
+  const pasteBackup = document.createElement('details');
+  pasteBackup.innerHTML = '<summary>Or paste a JSON backup</summary><p>Open your exported JSON file in a text editor, copy its contents, and paste them here. Previewing does not change your record.</p><label for="backup-text">Backup JSON</label><textarea id="backup-text" spellcheck="false"></textarea><button id="preview-backup-text">Preview pasted backup</button>';
+  document.getElementById('import-status').before(pasteBackup);
+  document.getElementById('preview-backup-text').onclick = () => {
+    try { showImportPreview(document.getElementById('backup-text').value); }
+    catch (error) { document.getElementById('import-status').textContent = 'Not imported: ' + error.message; }
+  };
   document.getElementById('active-week').onchange = event => {
     state.activeWeek = Number(event.target.value);
     notify(saveProgress() ? 'Active week updated by you. No understanding status changed.' : Progress.message);
@@ -279,13 +286,17 @@ async function previewImport(event) {
   try {
     if (file.size > 5 * 1024 * 1024) throw new Error('This backup is too large (5 MB maximum).');
     const text = await file.text();
-    const result = Progress.validateImport(text);
-    pendingImport = text;
-    document.getElementById('import-summary').textContent = 'Valid version 1 backup: ' + result.summary.lessons + ' lesson records, ' + result.summary.topics + ' topic records, and ' + result.summary.answers + ' answers. No changes have been made yet.';
-    document.getElementById('import-dialog').showModal();
-    status.textContent = 'Backup ready for your review.';
+    showImportPreview(text);
   } catch (error) { pendingImport = ''; status.textContent = 'Not imported: ' + error.message; }
   event.target.value = '';
+}
+function showImportPreview(text) {
+  pendingImport = '';
+  const result = Progress.validateImport(text);
+  pendingImport = text;
+  document.getElementById('import-summary').textContent = 'Valid version 1 backup: ' + result.summary.lessons + ' lesson records, ' + result.summary.topics + ' topic records, and ' + result.summary.answers + ' answers. No changes have been made yet.';
+  document.getElementById('import-dialog').showModal();
+  document.getElementById('import-status').textContent = 'Backup ready for your review.';
 }
 function applyImport(mode) {
   if (!pendingImport) return;

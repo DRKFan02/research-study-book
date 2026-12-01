@@ -32,6 +32,8 @@ The local file, local server, and hosted site do not automatically share progres
 
 To transfer a record, choose the backup under **My notebook** and review the import preview:
 
+If file selection is unavailable, expand **Or paste a JSON backup**, paste the exported file's text, and preview it. Both routes use the same validation and confirmation controls.
+
 - **Merge** keeps existing lesson/topic work and fills absent or untouched records. It keeps the current active week and position.
 - **Replace** explicitly replaces the current record, including active week and position. Export the current record first if you want to retain it.
 
