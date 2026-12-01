@@ -1,0 +1,33 @@
+# Personal work never belongs in the public website directory.
+.private/
+private-data/
+answers/
+feedback/
+notes/
+study-progress*.json
+study-report*.txt
+answers.*
+*-answers.*
+my-answers*
+*-feedback.*
+my-notes*
+
+# Credentials and local settings.
+.env
+.env.*
+*.pem
+*.key
+.aws/
+.codex/
+
+# Local dependencies and verification output.
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.verification/
+.tmp/
+response_times_python.png
+response_times_r.png
+.DS_Store
+Thumbs.db

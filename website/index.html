@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A patient, practical textbook for statistics, mathematics, research methods, and machine learning. Study in Python and R, one week at a time.">
+  <meta name="theme-color" content="#173c38">
+  <title>The Research Study Book</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="curriculum.js" defer></script>
+  <script src="lessons.js" defer></script>
+  <script src="progress.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to reading</a>
+  <header class="topbar">
+    <a class="brand" href="#/week/1"><img src="icon.svg" width="32" height="32" alt=""><span>The Research<br><strong>Study Book</strong></span></a>
+    <nav aria-label="Main navigation"><a href="#/roadmap">Roadmap</a><a href="#/glossary">Glossary</a><a href="#/notebook">My notebook</a></nav>
+    <button id="menu-button" aria-expanded="false" aria-controls="sidebar">Contents</button>
+  </header>
+  <aside id="sidebar" aria-label="Book contents">
+    <form id="search-form" role="search"><label for="search">Search the book</label><div class="search-row"><input id="search" type="search" placeholder="A topic, word, or question…"><button aria-label="Search" type="submit">Find</button></div></form>
+    <label for="week-select">Study week</label><select id="week-select"></select>
+    <a id="continue-link" class="continue-link" href="#/lesson/mean-variance-start">Continue where I left off</a>
+    <nav id="contents" aria-label="Table of contents"></nav>
+    <p class="sidebar-note">A little at a time.<br>Understanding sets the pace.</p>
+  </aside>
+  <div class="workspace"><div id="storage-message" role="status"></div><main id="main" tabindex="-1"></main><footer class="site-footer">An open textbook. A private learning record. <a href="#/about">How this book works</a></footer></div>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <dialog id="import-dialog" aria-labelledby="import-title"><h2 id="import-title">Review this backup</h2><div id="import-summary"></div><p>Merge keeps your current study records and adds imported work where you have no recorded work. Replace uses the imported record completely. Export your current record first if you want to retain both.</p><div class="button-row"><button id="import-merge">Merge; keep current conflicts</button><button id="import-replace" class="danger">Replace current progress</button><button id="import-cancel">Cancel</button></div></dialog>
+  <noscript><p class="no-script">This book needs JavaScript enabled for its local lesson files and navigation. No internet connection is needed to load those files.</p></noscript>
+</body>
+</html>
